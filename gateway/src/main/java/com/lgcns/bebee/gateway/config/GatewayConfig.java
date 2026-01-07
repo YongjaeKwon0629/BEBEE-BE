@@ -17,6 +17,7 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
  * Gateway 설정 클래스
  */
 @Configuration
+@EnableConfigurationProperties({ GatewayAuthProperties.class, JwtProperties.class })
 public class GatewayConfig {
 
     /**
@@ -25,16 +26,15 @@ public class GatewayConfig {
      */
     @Bean
     public ReactiveRedisTemplate<String, String> reactiveRedisTemplate(
-        ReactiveRedisConnectionFactory factory
-    ) {
+            ReactiveRedisConnectionFactory factory) {
         StringRedisSerializer serializer = new StringRedisSerializer();
         RedisSerializationContext<String, String> context = RedisSerializationContext
-            .<String, String>newSerializationContext()
-            .key(serializer)
-            .value(serializer)
-            .hashKey(serializer)
-            .hashValue(serializer)
-            .build();
+                .<String, String>newSerializationContext()
+                .key(serializer)
+                .value(serializer)
+                .hashKey(serializer)
+                .hashValue(serializer)
+                .build();
 
         return new ReactiveRedisTemplate<>(factory, context);
     }

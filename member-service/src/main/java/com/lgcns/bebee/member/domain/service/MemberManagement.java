@@ -31,9 +31,16 @@ public class MemberManagement {
      * 컨벤션에 따라 PasswordEncoder.matches()를 사용합니다.
      */
     public void checkPassword(Member member, String rawPassword) {
-        if (!passwordEncoder.matches(rawPassword, member.getPassword())) {
+        boolean isMatch = passwordEncoder.matches(rawPassword, member.getPassword());
+        System.out.println("Password Match Result: " + isMatch + " (Raw: " + rawPassword + " vs Hash: "
+                + member.getPassword() + ")");
+
+        if (!isMatch) {
             throw MemberErrors.INVALID_PASSWORD.toException();
         }
+
+        System.out.println("LoginEnd");
+
     }
 
     public void checkEmailDuplicated(String email) {

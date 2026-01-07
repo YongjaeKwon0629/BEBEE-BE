@@ -51,4 +51,5 @@ public class WebConfig extends BaseWebConfig {
     public void addArgumentResolvers(List<HandlerMethodArgumentResolver> resolvers) {
         resolvers.add(currentMemberArgumentResolver);
     }
+
 }

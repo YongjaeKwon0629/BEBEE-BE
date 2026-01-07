@@ -7,7 +7,7 @@ spring:
     import: optional:file:.env[.properties]
 
 jwt:
-  secret: ${JWT_SECRET}
+  secret: IFcjMn4AY1Dj/liTDpn1/Wvymrwyl+2BWvTFWDY/ke2JYBItYr+yP1u8Zxi2c7Mv
   issuer: ${JWT_ISSUER:bebee}
   access-token-expires-time-in: ${JWT_ACCESS_TOKEN_EXPIRES_IN:3600}
   refresh-token-expires-time-in: ${JWT_REFRESH_TOKEN_EXPIRES_IN:604800}
@@ -15,9 +15,9 @@ jwt:
 gateway:
   auth:
     exclude-paths:
-      - /auth/login
-      - /auth/signup
-      - /auth/check-*
+      - /api/members/auth/login
+      - /api/members/auth/signup
+      - /api/members/auth/reissue
       - /documents/**
       - /swagger-ui/**
       - /v3/api-docs/**
